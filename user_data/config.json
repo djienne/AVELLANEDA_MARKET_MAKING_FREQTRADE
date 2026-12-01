@@ -1,4 +1,36 @@
 {
+    "log_config": {
+        "version": 1,
+        "disable_existing_loggers": false,
+        "formatters": {
+            "basic": {
+                "format": "%(message)s"
+            },
+            "standard": {
+                "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+            }
+        },
+        "handlers": {
+            "console": {
+                "class": "freqtrade.loggers.ft_rich_handler.FtRichHandler",
+                "formatter": "basic"
+            },
+            "file": {
+                "class": "logging.handlers.RotatingFileHandler",
+                "formatter": "standard",
+                "filename": "user_data/logs/freqtrade.log",
+                "maxBytes": 5242880,
+                "backupCount": 1,
+                "delay": true
+            }
+        },
+        "root": {
+            "handlers": [
+                "console"
+            ],
+            "level": "INFO"
+        }
+    },
     "max_open_trades": 1,
     "stake_currency": "USDC",
     "stake_amount": 50,
